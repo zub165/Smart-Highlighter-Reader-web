@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Highlighter Reader - Book Reading Assistant</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#6366f1"/>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <span class="header-icon">📚</span>
+        <span class="header-title">Smart Highlighter Reader</span>
+      </div>
+      <div class="header-controls">
+        <button id="toggleMode" class="btn btn-secondary">📖 Reading Mode</button>
+        <button id="toggleTheme" class="btn btn-ghost">🌙</button>
+      </div>
+    </header>
+    
+    <main class="book-view">
+      <section class="book-content">
+        <!-- Camera Section -->
+        <div class="card camera-section">
+          <div class="card-header">
+            <h3 class="card-title">📷 Camera</h3>
+            <div class="card-controls">
+              <button id="snapBtn" class="btn btn-primary">📸 Snap Page</button>
+              <button id="toggleCamera" class="btn btn-secondary">🔄 Toggle Camera</button>
+            </div>
+          </div>
+          <video id="video" autoplay playsinline></video>
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <!-- Text Display Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📖 Extracted Text</h3>
+            <div class="card-controls">
+              <button id="speakBtn" class="btn btn-primary">🔊 Read Aloud</button>
+              <button id="copyBtn" class="btn btn-secondary">📋 Copy</button>
+              <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+            </div>
+          </div>
+          <div id="ocrText" contenteditable="true" class="text-display" aria-label="OCR Text"></div>
+        </div>
+
+        <!-- AI Highlights Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">⭐ AI Suggested Highlights</h3>
+            <div class="card-controls">
+              <button id="summarizeBtn" class="btn btn-primary">🤖 Generate</button>
+              <button id="bookmarkBtn" class="btn btn-secondary">🔖 Bookmark</button>
+            </div>
+          </div>
+          <pre id="aiHighlights" class="highlights-display"></pre>
+        </div>
+
+        <!-- Bookmarks Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔖 Saved Bookmarks</h3>
+          </div>
+          <div id="bookmarksList" class="bookmarks-list"></div>
+        </div>
+
+        <!-- File Upload -->
+        <input type="file" accept="image/*" id="multiInput" multiple style="display:none;" />
+      </section>
+
+      <nav class="sidebar">
+        <div class="sidebar-section">
+          <h4>📚 Reading Tools</h4>
+          <button id="processAllBtn" class="sidebar-btn">
+            <span class="sidebar-icon">📑</span>
+            <span class="sidebar-label">Process Multiple Pages</span>
+          </button>
+          <button id="exportBtn" class="sidebar-btn">
+            <span class="sidebar-icon">📄</span>
+            <span class="sidebar-label">Export to PDF</span>
+          </button>
+          <button id="exportNotesBtn" class="sidebar-btn">
+            <span class="sidebar-icon">📝</span>
+            <span class="sidebar-label">Export Notes</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h4>🎯 Study Tools</h4>
+          <button id="createQuizBtn" class="sidebar-btn">
+            <span class="sidebar-icon">❓</span>
+            <span class="sidebar-label">Create Quiz</span>
+          </button>
+          <button id="flashcardsBtn" class="sidebar-btn">
+            <span class="sidebar-icon">🃏</span>
+            <span class="sidebar-label">Flashcards</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h4>📁 Files</h4>
+          <label for="multiInput" class="sidebar-upload-label">
+            <span class="sidebar-icon">📁</span>
+            <span class="sidebar-label">Add Images</span>
+          </label>
+        </div>
+      </nav>
+    </main>
+
+    <!-- Reading Progress -->
+    <div class="reading-progress">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <span id="progressText" class="progress-text">Pages processed: 0</span>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="quizModal" class="modal">
+    <div class="modal-content">
+      <h3>📝 Quiz Generated</h3>
+      <div id="quizContent"></div>
+      <button id="closeQuiz" class="modal-btn">Close</button>
+    </div>
+  </div>
+
+  <div id="flashcardsModal" class="modal">
+    <div class="modal-content">
+      <h3>🃏 Flashcards</h3>
+      <div id="flashcardsContent"></div>
+      <button id="closeFlashcards" class="modal-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
